@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зодчий: AI house-design agent (case study)</title>
+<meta name="description" content="Case study: a browser app that turns a short brief into house floor plans, structural checks, a 3D view, drawings and a full cost estimate.">
+<meta property="og:title" content="Зодчий: AI house-design agent">
+<meta property="og:description" content="From a one-line brief to floor plans, structural checks, drawings and a cost estimate, in the browser.">
+<meta property="og:image" content="shots/plan.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--ink:#1d2321;--mut:#5d6764;--line:#dde3e0;--acc:#a8401f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 32px}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:10px 0 16px}
+h2{font-size:28px;line-height:1.2;margin:0 0 14px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:20px;color:var(--mut);max-width:760px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.hero{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.08);background:#fff}
+.hero img,figure img{display:block;width:100%;height:auto}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat b{display:block;font-size:26px;line-height:1.2}
+.stat span{color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card p{color:var(--mut);margin:0;font-size:16px}
+.shot{display:grid;grid-template-columns:1fr 1.5fr;gap:32px;align-items:center;margin-bottom:48px}
+.shot:nth-of-type(even){grid-template-columns:1.5fr 1fr}.shot:nth-of-type(even) figure{order:-1}
+figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.shot p{color:var(--mut)}
+.phone{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:center}
+.phone figure{border-radius:22px}
+ul{padding-left:22px;margin:0 0 14px}
+li{margin:4px 0}
+.note{background:#fff8f4;border:1px solid #f0d6ca;border-radius:12px;padding:18px 20px;color:#5b3a2c}
+code{font-size:.9em;background:#e8ecea;padding:1px 5px;border-radius:4px}
+footer{padding:40px 0 60px;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media (max-width:760px){.shot,.phone{grid-template-columns:1fr}.shot:nth-of-type(even){grid-template-columns:1fr}.shot:nth-of-type(even) figure{order:0}.phone figure{max-width:280px}header{padding-top:36px}}
+</style>
+</head>
+<body>
+<header class="w">
+  <span class="tag">Case study · Web app · AI agent</span>
+  <h1>Зодчий: from a one-line brief to a costed house design</h1>
+  <p class="lead">Type “120 m², 3 bedrooms, plot 20×30, Lutsk”. In about a second the app gives six floor-plan options, checks the structure, draws the house in 3D and prices every material and job. It runs in the browser and on a phone, and it works without the internet.</p>
+  <div class="btns"><a class="btn main" href="index.html">Open the live demo</a><a class="btn" href="#how">How it works</a></div>
+  <p style="margin-top:14px;font-size:15px;color:var(--mut)">The demo builds an example house on first open. Its interface is in Ukrainian, because it was made for the Ukrainian market.</p>
+</header>
+
+<div class="w"><div class="hero"><img src="shots/plan.png" alt="Six generated floor plans with prices, and the selected plan with furniture, room areas and dimensions" width="1440" height="900"></div></div>
+
+<div class="w"><div class="stats">
+  <div class="stat"><b>~1 s</b><span>from brief to six plan options with prices</span></div>
+  <div class="stat"><b>0</b><span>third-party libraries: 38 hand-written modules</span></div>
+  <div class="stat"><b>27</b><span>automated test suites, incl. fuzz tests</span></div>
+  <div class="stat"><b>Offline</b><span>installable app: one file, no server</span></div>
+</div></div>
+
+<section id="problem"><div class="w">
+  <h2>The problem</h2>
+  <p>Before people in Ukraine build a private house, they want answers to three questions: what the layout could be, whether the structure holds, and how much it will cost. Getting those answers usually means weeks with an architect and an estimator. A builder who wants to show a client a first proposal does the same work by hand each time.</p>
+  <p>Зодчий does the first draft of all three in one place. It is a sketch-level tool: it shows a person and their builder what is realistic before they pay for a licensed design.</p>
+</div></section>
+
+<section id="how"><div class="w">
+  <h2>What it does</h2>
+  <div class="shot"><div><h3>Floor plans that follow real rules</h3><p>A layout generator tries many room arrangements and keeps the best ones. It checks planning rules such as minimum room sizes, stair headroom in attic floors and a single plumbing riser for bathrooms on two levels. It also walks each plan from the front door and flags awkward routes. Plans can then be changed by hand or by typing “swap the bath with bedroom 2”.</p></div><figure><img src="shots/plan.png" alt="Floor plan view" loading="lazy" width="1440" height="900"></figure></div>
+  <div class="shot"><div><h3>3D view outside, inside and of the structure</h3><p>Every option is drawn in 3D on its plot, with an adjustable sun. The structure view shows the foundation, walls, floor beams and roof framing as they will be built.</p></div><figure><img src="shots/view.png" alt="3D view of the house on its plot" loading="lazy" width="1440" height="900"></figure></div>
+  <div class="shot"><div><h3>Structural and thermal checks</h3><p>Snow and wind loads come from the city. The app sizes rafters, beams, lintels and the foundation, and shows each check with the computed value, the limit and the deflection. Heat loss is calculated per wall, roof and window, and gives the boiler size and a yearly heating bill.</p></div><figure><img src="shots/calc.png" alt="Table of structural checks with stresses, limits and deflections" loading="lazy" width="1440" height="900"></figure></div>
+  <div class="shot"><div><h3>A full cost estimate</h3><p>Materials and labour are priced line by line in hryvnias for three stages: shell, weather-tight and turnkey. Users can pick wall technology, foundation, roof and finish level, and add their own supplier prices. The estimate also gives a realistic range and a build schedule.</p></div><figure><img src="shots/cost.png" alt="Cost estimate with total, materials, labour and finish levels" loading="lazy" width="1440" height="900"></figure></div>
+  <div class="shot"><div><h3>Drawings and documents</h3><p>One button produces a set of A3 sheets: plans, elevations, sections, foundation, roof, details and frame-wall sheets with every stud. The app also exports DXF for AutoCAD, SVG and PNG, writes a short proposal for a client and creates a link the client can open.</p></div><figure><img src="shots/doc.png" alt="Project tab with drawing exports and the written project" loading="lazy" width="1440" height="900"></figure></div>
+</div></section>
+
+<section><div class="w phone">
+  <figure><img src="shots/mobile.png" alt="The app on a phone screen" loading="lazy" width="390" height="844"></figure>
+  <div>
+    <h2>Made for a phone on a building site</h2>
+    <p>The first real user works from an iPhone, often away from a desk. So the app installs to the home screen, works offline and keeps projects on the device.</p>
+    <ul>
+      <li><b>Two modes.</b> “Building for myself” keeps the screen simple. “Builder or designer” shows every calculation and setting.</li>
+      <li><b>Plan editing by text.</b> Dragging walls on a small screen is slow, so common edits are one sentence.</li>
+      <li><b>Interior works.</b> For an existing flat, the user lists rooms or takes a photo of a plan. The AI reads it, the user checks the numbers, and the app prices the finishing work.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>The AI agent</h2>
+  <div class="grid">
+    <div class="card"><h3>Tool-calling agent</h3><p>The chat agent works through the app’s own functions: it changes the brief, regenerates plans, edits rooms, switches materials and writes project sections. The numbers always come from the app’s calculations, not from the language model.</p></div>
+    <div class="card"><h3>Works without AI too</h3><p>A rule-based parser understands common requests in plain Ukrainian, such as “4 bedrooms”, “add a 20 m² terrace” or “walls from brick”. The app stays useful with no API key and no connection.</p></div>
+    <div class="card"><h3>Bring your own model</h3><p>Users can connect Claude or Gemini with their own key. Keys stay in the user’s browser. Error reports remove keys and email addresses before they are saved.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>How it is built</h2>
+  <div class="grid">
+    <div class="card"><h3>Plain JavaScript, no framework</h3><p>38 modules (geometry, planner, stairs, structure, prices, drawings, 3D, agent, UI) are bundled into a single HTML file of about 1 MB. There are no dependencies to update or break.</p></div>
+    <div class="card"><h3>Own 3D and drawing engine</h3><p>The 3D view, the plan drawings, the A3 sheets and the DXF export are all generated by the app’s own code from one house model.</p></div>
+    <div class="card"><h3>Tested like a product</h3><p>27 test suites cover the planner, the calculations, the agent’s phrase parsing and the drawings. Fuzz tests feed random briefs to the planner and check that the plans stay valid.</p></div>
+    <div class="card"><h3>Private by design</h3><p>The client’s own copy is encrypted with AES-256-GCM and opens only with a password. This public demo is a separate build with its own storage, so it never sees real projects.</p></div>
+  </div>
+  <p style="margin-top:22px;color:var(--mut)">Development was AI-assisted: I defined the product, the requirements and the acceptance tests, and reviewed and tested every change with the real users.</p>
+</div></section>
+
+<section><div class="w">
+  <div class="note"><h3 style="margin-bottom:8px">Scope and honesty</h3><p style="margin:0">Calculations follow Ukrainian building codes (DBN), and prices are 2026 prices for the Volyn region. The same structure could be adapted to Eurocodes and other markets, but that is not done in this version. The results are a sketch design: working drawings must be checked and signed by a licensed engineer, and the foundation needs a soil survey.</p></div>
+</div></section>
+
+<footer><div class="w">
+  <p><a class="btn main" href="index.html">Open the live demo</a></p>
+  <p>Зодчий (Zodchyi) is an old Ukrainian word for an architect or master builder.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Пропозиція</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#1b2220;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}main{max-width:820px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;margin:0;overflow-wrap:anywhere}h2{font-size:21px;line-height:1.25;margin:34px 0 8px}p{margin:0 0 8px}.mut{color:#55605d}.small{font-size:15px;color:#55605d}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin:22px 0}.facts b{display:block;font-size:22px;line-height:1.25}.facts span{color:#55605d;font-size:15px}
+.price{background:#fff;border:1px solid #d3dad7;border-radius:12px;padding:16px 18px}.price b{display:block;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}ul{margin:0;padding-left:20px}table{width:100%;border-collapse:collapse}td{padding:8px 10px 8px 0;border-bottom:1px solid #d3dad7;vertical-align:top}td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:0}.l td:last-child{text-align:left;white-space:normal}.l td:first-child{color:#55605d;width:34%}
+svg{display:block;width:100%;max-height:78vh;margin:6px 0 10px}.call{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;background:#a8431f;color:#fff;font-weight:600;text-decoration:none}button.call{border:0;font:inherit;font-weight:600;cursor:pointer}.call.alt{background:#fff;color:#1b2220;border:1px solid #8a9491}.ans{background:#fff;border:1px solid #d3dad7;border-radius:12px;padding:16px 18px;margin-top:30px}.ans h2{margin:0 0 8px}.ans label{display:block;font-size:15px;color:#55605d;margin:10px 0 4px}.ans input,.ans textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #8a9491;border-radius:8px;background:#fff;color:inherit}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.warn{border-left:3px solid #a8431f;padding:4px 0 4px 12px;margin:14px 0}@media print{.ans{display:none}}.call:focus-visible{outline:3px solid #1b2220;outline-offset:2px}@media print{body{background:#fff}.call{display:none}}
+</style>
+</head>
+<body>
+<main id="m"><p>Відкриваю…</p></main>
+<script>
+// Показує пропозицію, дані якої лежать у самому посиланні після знака #. На сервер вони не потрапляють.
+/*VIEW*/const show = d => {
+  const E = x => String(x ?? '').slice(0, 300).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), N = x => Number.isFinite(+x) ? Math.max(-1e9, Math.min(1e12, +x)) : 0, A = (x, n = 40) => Array.isArray(x) ? x.slice(0, n) : [], g = x => String(Math.round(N(x))).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + ' грн', up = x => { x = String(x ?? ''); return x.charAt(0).toUpperCase() + x.slice(1); }, f1 = x => String(Math.round(N(x) * 10) / 10).replace('.', ','), T = (R, c) => `<table class="${c || ''}"><tbody>${R.map(r => `<tr><td>${E(r[0])}</td><td>${E(r[1])}</td></tr>`).join('')}</tbody></table>`, L = x => `<ul>${A(x).map(i => `<li>${E(up(i))}</li>`).join('')}</ul>`;
+  const tel = String(d.tel ?? '').replace(/[^\d+]/g, '').slice(0, 16), call = d.who || d.tel ? `<h2>Контакти</h2><p>${E([d.who, d.tel].filter(Boolean).join(', '))}</p>${tel.length > 6 ? `<a class="call" href="tel:${tel}">Зателефонувати</a>` : ''}` : '', ans = (h, no) => /^[a-z0-9]{6}$/.test(d.id) ? `<section class="ans" id="ans"><h2>${h}</h2><label for="an">Ваше ім’я</label><input id="an" maxlength="80" autocomplete="name"><label for="ac">${no}</label><textarea id="ac" rows="2" maxlength="400"></textarea><div class="row"><button class="call" id="ay">Погоджую</button><button class="call alt" id="ax">${d.v === 2 ? 'Не погоджую' : 'Маю зауваження'}</button></div><div id="ar" aria-live="polite"></div></section>` : '';
+  if (d.v === 2) { const s = N(d.sum), was = N(d.was); return `<p class="mut">Додаткові роботи${d.made ? ' від ' + E(d.made) : ''}</p><h1>${E(d.t)}</h1><p class="mut" style="margin-top:8px">${E(d.title)}</p><div class="price" style="margin-top:20px"><p>${s < 0 ? 'Зменшує' : 'Збільшує'} вартість на <b>${g(Math.abs(s))}</b></p></div><table style="margin-top:16px"><tbody><tr><td>Було</td><td>${g(was)}</td></tr><tr><td>Стане</td><td>${g(was + s)}</td></tr>${N(d.days) ? `<tr><td>Додає робочих днів</td><td>${Math.round(N(d.days))}</td></tr>` : ''}</tbody></table>` + ans('Ваша відповідь', 'Коментар, за бажанням') + call; }
+  const old = (m => m && new Date(+m[3], m[2] - 1, +m[1], 23, 59) < new Date())(String(d.till ?? '').match(/^(\d\d)\.(\d\d)\.(\d{4})$/));
+  const t = Math.min(90, Math.max(5, N(d.t) || 38)), W = Math.min(1e4, N(d.size?.[0])), H = Math.min(1e4, N(d.size?.[1])), rc = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${f}"/>`;
+  const plan = (P, i) => {
+    let s = `<path fill="#3b3f42" d="${A(P.o, 6).map(l => { const p = A(l, 200).map(N); let q = ''; for (let k = 0; k + 1 < p.length; k += 2) q += (k ? 'L' : 'M') + p[k] + ' ' + p[k + 1]; return q + 'Z'; }).join('')}"/>`; const R = A(P.r).map(r => A(r, 5).map(N));
+    for (const r of R) s += rc(r[0], r[1], r[2] - r[0], r[3] - r[1], '#fff'); for (const q of A(P.d, 60)) { const [v, x, y, w] = A(q, 4).map(N); s += v ? rc(x - w / 2, y - 21, w, 42, '#fff') : rc(x - 21, y - w / 2, 42, w, '#fff'); }
+    for (const q of A(P.w, 60)) { const [e, x, y, w, k] = A(q, 5).map(N), c = k === 1 ? '#a8431f' : k === 2 ? '#8a9491' : '#9cc3d8'; s += e < 2 ? rc(e ? x : x - t, y - w / 2, t, w, c) : rc(x - w / 2, e === 2 ? y : y - t, w, t, c); }
+    let n = 0; const fs = Math.max(34, Math.min(64, Math.max(W, H) / 30)); for (const r of R) { const x = (r[0] + r[2]) / 2, y = (r[1] + r[3]) / 2; if (r[4]) continue; s += `<text x="${x}" y="${y + fs * .36}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#1b2220">${++n}</text>`; }
+    const rooms = A(A(d.rooms, 3)[i]); return `<h2>${A(d.plan, 3).length > 1 ? i + 1 + '-й рівень' : 'План будинку'}</h2><svg role="img" aria-label="План, номери кімнат нижче" viewBox="-10 -10 ${W + 20} ${H + 20}">${s}</svg><ol>${rooms.map(r => `<li>${E(A(r)[0])}, ${f1(A(r)[1])} м²</li>`).join('')}</ol>`;
+  };
+  return `<h1>${E(d.title)}</h1><p class="mut">${E([d.sub, d.city].filter(Boolean).join(', '))}${d.made ? (N(d.no) ? `. Версія ${Math.round(N(d.no))} від ` : '. Складено ') + E(d.made) : ''}</p>${old ? '<p class="warn">Термін дії цін минув. Попросіть оновлену пропозицію.</p>' : ''}<div class="facts">${A(d.facts, 6).map(x => `<div><b>${E(A(x)[0])}</b><span>${E(A(x)[1])}</span></div>`).join('')}</div><div class="price"><p>Орієнтовна вартість <b>${g(d.total)}</b></p><p>Найімовірніше від ${g(d.lo).slice(0, -4)} до ${g(d.hi)}</p>${d.till ? `<p>Ціни дійсні до ${E(d.till)}</p>` : ''}</div>`
+    + A(d.plan, 3).map(plan).join('') + (d.inner ? `<h2>Кімнати</h2>${T(A(A(d.rooms)[0]).map(r => [A(r)[0], f1(A(r)[1]) + ' м²']))}` : '') + `<h2>${d.inner ? 'Матеріали' : 'З чого будуємо'}</h2>${T(A(d.mats).map(x => [A(x)[0], up(A(x)[1])]), 'l')}<div class="two"><section><h2>Що входить</h2>${L(d.yes)}</section><section><h2>Що не входить</h2>${L(d.no)}</section></div>`
+    + (A(d.parts).length ? `<h2>Вартість за етапами</h2>${T(A(d.parts).map(x => [A(x)[0], g(A(x)[1])]))}` : '') + (A(d.stages).length ? `<h2>Строки</h2>${T(A(d.stages).map(x => [A(x)[0], Math.round(N(A(x)[1])) + ' дн.']))}<p class="small">Робочі дні разом із паузами на висихання. Частина робіт іде одночасно, тому разом ${Math.round(N(d.days))}.</p>` : '')
+    + ans('Ваша відповідь', 'Зауваження, якщо є') + call + '<p class="small" style="margin-top:28px">Це попередній розрахунок за ескізом. Остаточні ціни й строки визначає договір.</p>';
+};
+// код відповіді: програма звіряє, що відповідь саме на цю суму. Це не електронний підпис
+const code = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36).padStart(7, '0').slice(-7); };
+const reply = (d, yes, who, note, day) => { const x = d.v === 2, a = yes ? 'Т' : 'Н', one = s => String(s || '').replace(/\s+/g, ' ').trim(), g = v => String(Math.round(Math.abs(+v || 0))).replace(/\B(?=(\d{3})+$)/g, ' ') + ' грн'; return `${x ? `${yes ? 'Погоджую' : 'Не погоджую'} додаткові роботи: ${d.t}, ${d.sum < 0 ? 'мінус ' : ''}${g(d.sum)}` : `${yes ? 'Погоджую пропозицію' : 'Маю зауваження до пропозиції'}: ${d.title}, версія ${d.no}, ${g(d.total)}`}\nІм’я: ${one(who)}\nДата: ${day}${one(note) ? `\n${x ? 'Коментар' : 'Зауваження'}: ${one(note)}` : ''}\nКод відповіді: ЗД-${d.id}-${a}-${code((x ? `${d.id}|${d.sum}|${d.t}` : `${d.id}|${d.no}|${d.total}`) + '|' + a)}`; };/*END*/
+const wire = d => {
+  const $ = i => document.getElementById(i); if (!$('ans')) return; const go = yes => {
+    if (!$('an').value.trim()) { $('ar').innerHTML = '<p class="warn">Впишіть ваше ім’я.</p>'; return $('an').focus(); } if (!yes && d.v !== 2 && !$('ac').value.trim()) { $('ar').innerHTML = '<p class="warn">Напишіть, що змінити.</p>'; return $('ac').focus(); }
+    $('ar').innerHTML = '<label for="at">Надішліть це повідомлення виконавцю. Без нього відповідь до нього не дійде.</label><textarea id="at" rows="6" readonly></textarea><div class="row"><button class="call" id="as">Надіслати</button><button class="call alt" id="ak">Скопіювати</button></div><p class="small" id="am"></p>'; const T = $('at'); T.value = reply(d, yes, $('an').value, $('ac').value, new Date().toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric' }));
+    if (!navigator.share) $('as').remove(); else $('as').onclick = () => navigator.share({ text: T.value }).catch(() => {}); $('ak').onclick = async () => { try { await navigator.clipboard.writeText(T.value); } catch { T.select(); document.execCommand('copy'); } $('am').textContent = 'Скопійовано. Вставте в чат із виконавцем.'; }; $('ar').scrollIntoView({ block: 'nearest' });
+  }; $('ay').onclick = () => go(true); $('ax').onclick = () => go(false);
+};
+const open1 = async () => {
+  const m = document.getElementById('m'), bad = t => { m.innerHTML = '<h1>Не вдалося відкрити</h1><p></p>'; m.lastChild.textContent = t; }, h = location.hash.slice(1); if (!h) return bad('Посилання неповне. Попросіть надіслати його ще раз.'); if (typeof DecompressionStream !== 'function') return bad('Цей браузер застарий. Оновіть його або відкрийте посилання на іншому пристрої.');
+  try { if (h.length > 2e4) throw 0; const b = Uint8Array.from(atob(h.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), r = new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), P = []; let n = 0; for (;;) { const x = await r.read(); if (x.done) break; if ((n += x.value.length) > 2e5) throw 0; P.push(x.value); } const d = JSON.parse(await new Blob(P).text()); if (d?.v !== 1 && d?.v !== 2) throw 0; m.innerHTML = show(d); wire(d); document.title = String(d.title || 'Пропозиція').slice(0, 80); } catch { bad('Посилання пошкоджене або обрізане. Попросіть надіслати його ще раз.'); }
+};
+addEventListener('hashchange', open1); open1();
+</script>
+</body>
+</html>
