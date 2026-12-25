@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151918" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Зодчий: AI agent for house design. Floor plans, structural checks, 3D view, drawings and a full cost estimate in a browser. Demo.">
-<meta property="og:title" content="Зодчий: AI house-design agent (demo)"><meta property="og:description" content="Floor plans, structural checks, drawings and a cost estimate from a short brief."><meta property="og:image" content="shots/plan.png">
+<meta property="og:title" content="Зодчий: AI house-design agent (demo)"><meta property="og:description" content="Floor plans, structural checks, drawings and a cost estimate from a short brief."><meta property="og:image" content="https://gib1skus.github.io/zodchyi-demo/shots/plan.png"><meta property="og:image:width" content="1440"><meta property="og:image:height" content="900"><meta property="og:url" content="https://gib1skus.github.io/zodchyi-demo/"><meta name="twitter:card" content="summary_large_image">
 <style>.zd-pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;white-space:nowrap;flex-shrink:0;width:max-content;margin-left:8px}@media (max-width:600px){.zd-pill{font-size:11px;padding:3px 8px;margin-left:4px}.zd-pill .zd-w{display:none}}</style>
 <script>if (/[?&]pro\b/.test(location.search)) localStorage.setItem('zdemo:level', '"pro"');
 addEventListener('load', () => {
@@ -29,7 +29,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;mi
 #app{display:grid;grid-template:auto 1fr/minmax(320px,370px) minmax(0,1fr);height:100vh;height:100dvh}
 .top{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--panel)}.mark{width:26px;height:26px;flex:none}.name{border-color:transparent;background:none;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}.name::after{content:"";display:inline-block;margin-left:8px;border:4px solid transparent;border-top-color:currentColor;transform:translateY(2px)}
 #chat{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--panel)}.chead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 4px}.chead h2{font-size:16px}#log{flex:1;overflow:auto;position:relative;padding:8px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
-.msg{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}.msg.user{align-self:flex-end;background:var(--soft);padding:8px 12px;border-radius:12px 12px 3px 12px;max-width:88%}.steps{font-size:13px;color:var(--mut)}.msg.err{color:var(--bad)}.msg.md{white-space:normal}.md p{margin:0 0 6px}.md p:last-child{margin-bottom:0}.md .mh{margin-top:10px}.md ul,.md ol{margin:0 0 8px;padding-left:22px}.md li{margin:2px 0}.md code{font-size:.92em;background:var(--soft);padding:1px 4px;border-radius:4px}.md hr{border:0;border-top:1px solid var(--line);margin:10px 0}#sugg{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px}#sugg button{font-size:13px;min-height:36px;padding:5px 10px;text-align:left}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}.msg.user{align-self:flex-end;background:var(--soft);padding:8px 12px;border-radius:12px 12px 3px 12px;max-width:88%}.steps{font-size:13px;color:var(--mut)}.msg.err{color:var(--bad)}.msg.md{white-space:normal}.md .tw{overflow-x:auto;max-width:100%;margin:0 0 8px}.md table{width:auto;min-width:60%}.md th,.md td{overflow-wrap:normal;white-space:normal;min-width:64px}.md .n{text-align:right;white-space:nowrap}.md p{margin:0 0 6px}.md p:last-child{margin-bottom:0}.md .mh{margin-top:10px}.md ul,.md ol{margin:0 0 8px;padding-left:22px}.md li{margin:2px 0}.md code{font-size:.92em;background:var(--soft);padding:1px 4px;border-radius:4px}.md hr{border:0;border-top:1px solid var(--line);margin:10px 0}#sugg{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px}#sugg button{font-size:13px;min-height:36px;padding:5px 10px;text-align:left}
 #ask{display:grid;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--line)}
 .wrap>*,.wrap section,.wrap details{min-width:0}
 #att{display:flex;align-items:center;gap:10px;font-size:13px}#att[hidden]{display:none}#att img{width:44px;height:44px;object-fit:cover;border-radius:6px}#att span{flex:1}
@@ -643,7 +643,7 @@ var GEO = (() => {
   function tallPart(core, X, c, lo, hi, need = HEAD.need, T = HEAD.T) { const m = (need - HEAD.knee) / T, al = lies(core, X), k = al === X ? 'y' : 'x', a = core[k + '0'] + m, b = core[k + '1'] - m; if (al) { const l = Math.max(lo, a), h = Math.min(hi, b); return h - l > .01 ? [l, h] : null; } return c >= a - 1e-6 && c <= b + 1e-6 ? [lo, hi] : null; }
   // висота стелі над дверима в найнижчому місці
   function headAt(core, d, H, T = HEAD.T) { const X = d.axis === 'x', al = lies(core, X), k = al === X ? 'y' : 'x', P = al ? [d.at - d.w / 2, d.at + d.w / 2] : [d.c]; return Math.min(H, ...P.map(p => HEAD.knee + Math.max(0, Math.min(p - core[k + '0'], core[k + '1'] - p)) * T)); }
-  return { tallPart, headAt, area, grow, bbox, overlap, union, shared, exterior, inPoly, polyArea, polyPer, clearances, sideOf, opp, r3 };
+  return { HEAD, lies, tallPart, headAt, area, grow, bbox, overlap, union, shared, exterior, inPoly, polyArea, polyPer, clearances, sideOf, opp, r3 };
 })();
 
 /* Сходи як їх проходить людина: де перший крок, де поворот, куди виходимо нагорі. Глобальний об'єкт STAIR. */
@@ -1005,7 +1005,8 @@ var EDIT = (() => {
     },
     winAdd(ed, v, o, F, p) {
       const r = F.rooms.find(r => r.k === o.a), X = o.side[0] === 'x', wet = ['bath', 'ensuite', 'wc', 'boiler'].includes(r.t), L = o.hi - o.lo, w = min(wet ? .6 : 1.2, r3(L - .2)); if (w < .5) stop('Для вікна тут замало стіни.');
-      const at = SPOTS.map(k => o.lo + .1 + w / 2 + (L - .2 - w) * k).find(q => !busyAt(F, X, o.c, q, w)); if (at === undefined) stop('На цій стіні немає вільного місця.');
+      const P = SPOTS.map(k => o.lo + .1 + w / 2 + (L - .2 - w) * k); if (o.f && v.floorsN === 1.5 && GEO.lies(v.core, X)) { const m = X ? (v.core.y0 + v.core.y1) / 2 : (v.core.x0 + v.core.x1) / 2; P.sort((a, b) => abs(a - m) - abs(b - m)); } // фронтон мансарди: ближче до гребеня стеля вища
+      const at = P.find(q => !busyAt(F, X, o.c, q, w)); if (at === undefined) stop('На цій стіні немає вільного місця.');
       if (ed.wa.includes(r.k)) { const i = F.windows.findIndex(x => x.room === r.k); if (i >= 0) winOf(ed, v, { f: o.f, i }); else ed.wa = ed.wa.filter(k => k !== r.k); }
       ed.win.push({ f: o.f, room: r.k, side: sideL(o.side, p), p: ptL(X ? [o.c, at] : [at, o.c], p), w, kind: 'win', sill: wet ? 1.5 : .9, h: wet ? .9 : 1.5 });
     },
@@ -1230,12 +1231,14 @@ var PLAN = (() => {
     const lim = (u, d, k) => sum(u.map(e => wid(e, d, s)[k])), MA = U.map(u => [lim(u, dA, 'min'), lim(u, dA, 'max')]), MB = dB ? U.map(u => [lim(u, dB + CW, 'min'), lim(u, dB, 'max')]) : MA, fits = m => { const lo = [0, 0, 0], hi = [0, 0, 0]; for (let i = 0; i < n; i++) { const z = m % 3, M = z < 2 ? MA : MB; m = Math.floor(m / 3); lo[z] += M[i][0]; hi[z] += M[i][1]; } return [0, 1, 2].every(z => L[z] < .3 || lo[z] <= L[z] + 1e-5 && hi[z] >= L[z] - 1e-5); };
     // однакова смуга трапляється в багатьох розкладках: ширини підбираємо раз
     const FM = new Map(), fitM = (key, els, deps, L) => { let w = FM.get(key); if (w === undefined) FM.set(key, w = fit(els, deps, L, s)); return w; }, tg = (t, a) => { const r = a * .95 / t; return r < 1 ? (1 / r - 1) * 3 : r - 1; }, BM = new Map(), band = (k, f) => { let z = BM.get(k); if (!z) { const o = []; f(o); BM.set(k, z = { o, d: o.filter(c => c.target).map(c => tg(c.target, GEO.area(c))) }); } return z; };
+    // мансарда: беремо лише розкладки, де двері не потрапляють під скат, а не відкидаємо потім увесь план
+    const tall = g.hd > 1 && g.floors === 1.5 ? GEO.grow({ x0: 0, x1: X, y0: 0, y1: Y }, WT) : null, roomy = (out, L) => { const R = rooms({ cells: out, bear: { x: [], y: g.sch === 3 ? [dA] : [dA, dA + CW] } }); return !lowDoor(L, R, tall); };
     for (let m = 0; m < 3 ** n; m++) {
       if (!fits(m)) continue;
       const seg = [[], [], []], mk = [0, 0, 0]; let q = m; for (let i = 0; i < n; i++) { seg[q % 3].push(U[i]); mk[q % 3] |= 1 << i; q = Math.floor(q / 3); }
       if (seg.some((a, i) => (a.length === 0) !== (L[i] < .3))) continue;
-      for (let rv = 0; rv < (wetLo.length && P.riser ? 8 : 1); rv++) { // кімнати в смузі можна ставити й у зворотному порядку: так санвузол стає над нижнім
-      const E = seg.map((a, i) => rv >> i & 1 ? [...a].reverse().flat() : a.flat()), b = E[2]; if (rv && (seg.every((a, i) => !(rv >> i & 1) || a.length < 2) || !seg.some((a, i) => rv >> i & 1 && a.length > 1 && a.flat().some(r => ['bath', 'ensuite', 'wc'].includes(r.t))))) continue;
+      for (let rv = 0; rv < (tall || wetLo.length && P.riser ? 8 : 1); rv++) { // кімнати в смузі можна ставити й у зворотному порядку: так санвузол стає над нижнім
+      const E = seg.map((a, i) => rv >> i & 1 ? [...a].reverse().flat() : a.flat()), b = E[2]; if (rv && (seg.every((a, i) => !(rv >> i & 1) || a.length < 2) || !tall && !seg.some((a, i) => rv >> i & 1 && a.length > 1 && a.flat().some(r => ['bath', 'ensuite', 'wc'].includes(r.t))))) continue;
       const K = mk.map((x, i) => x | (rv >> i & 1) << n | i << n + 1), wl = L[0] < .3 ? [] : fitM(K[0], E[0], E[0].map(() => dA), L[0]), wr = L[1] < .3 ? [] : fitM(K[1], E[1], E[1].map(() => dA), L[1]); if (!wl || !wr) continue;
       for (const cap of dB ? [3, 1, 2, 0] : [0]) { // смуга B накриває кінці коридору: 1 — лівий, 2 — правий
         if ((cap & 1 && b[0].kind === 'stack') || (cap & 2 && b[b.length - 1].kind === 'stack') || (cap === 3 && b.length < 2)) continue;
@@ -1246,7 +1249,7 @@ var PLAN = (() => {
         let d0 = 0; for (const z of [ba, bb, bc]) for (const v of z.d) d0 += v; if (st.target) d0 += tg(st.target, GEO.area(st)); d0 += (c1 - c0) * .12; if (best && d0 >= best.dev) continue;
         const out = [...ba.o, ...bb.o, ...bc.o]; out.push({ ...st, k: 'stair2', f: 1 }, { k: 'corr2', t: 'corr', f: 1, x0: c0, x1: c1, y0: dA, y1: dA + CW, target: 0 });
         // спершу оцінка, вона дешева; зв’язки перевіряємо лише в розкладок, кращих за знайдену
-        const dev = d0 + off(out); if (best && dev >= best.dev || links(out).bad) continue;
+        const dev = d0 + off(out); if (best && dev >= best.dev) continue; const lk = links(out); if (lk.bad || tall && !roomy(out, lk.L)) continue;
         best = { dev, out };
       }
       }
@@ -1331,10 +1334,11 @@ var PLAN = (() => {
     });
   }
   const netSum = R => sum(R.filter(r => r.t !== 'garage' && r.k !== 'stair2').map(r => r.area));
+  const HK = 1.3; // висота стіни мансарди біля карниза
   const minNet = { v: 1e9 }; let WT = .2; // товщина стіни: від неї залежить, де скат стає вищим за двері
   const clipTo = core => q => { const z = GEO.tallPart(core, q.side[0] === 'x', q.c, q.lo, q.hi); return z && { ...q, lo: z[0], hi: z[1] }; };
   let wcMin = 1.15; // нові плани одразу роблять гостьовий санвузол нормальної ширини, а збережені раніше не змінюються
-  function solve(g, b) { wcMin = g.n1 ? 1.1901 : 1.15;
+  function solve(g, b) { if (g.ak) b = { ...b, area: b.area * g.ak }; wcMin = g.n1 ? 1.1901 : 1.15;
     const P = program(b, g.floors, g.no, g.st); if (g.sch === 2) { const w2 = wings(g, P); if (!w2) return null; g = { ...g, w2 }; } else if (g.sch !== 3) g = { ...g, ...assign(g, P) }; let best = null, lo = null, hi = null, m = 1;
     const run = k => { const r = solveAt(g, P, k); if (!r) return null; const R = rooms(r), q = netSum(R), o = { ...r, R, net: q, s: k }; if (!best || Math.abs(q - b.area) < Math.abs(best.net - b.area)) best = o; return o; };
     let o = run(1); if (o && links(o.cells.filter(c => !c.f)).bad) { const z = run(clamp(b.area / o.net, .7, 1.8)); if (!z || links(z.cells.filter(c => !c.f)).bad) return null; }
@@ -1345,7 +1349,7 @@ var PLAN = (() => {
     }
     if (Math.abs(best.net - b.area) > b.area * (b.area < 70 ? .1 : .07)) { if (best.net < minNet.v) minNet.v = best.net; if (best.net > b.area) minNet.over = 1; else if (best.net > minNet.max) minNet.max = best.net; return null; }
     best.links = []; for (const f of P.upper ? [0, 1] : [0]) { const l = links(best.cells.filter(c => c.f === f)); if (l.bad) return null; best.links[f] = l; }
-    const top = g.hd && g.floors === 1.5 ? GEO.grow(best.core, WT) : null; if (top) for (const l of best.links[1].L) { if (/^stair/.test(l.a + l.b) || /stair2?$/.test(l.b)) continue; const z = span(best.R.find(r => r.k === l.a), best.R.find(r => r.k === l.b)), q = GEO.tallPart(top, z.v, z.c, ...z.q); if (!q || q[1] - q[0] < Math.min(l.w, .8) + .24) return null; }
+    const top = g.hd && g.floors === 1.5 ? GEO.grow(best.core, WT) : null; if (top && lowDoor(best.links[1].L, best.R.filter(r => r.f), top)) return null;
     if (P.upper) { // сходи мають бути прохідні: вхід там, де перша сходинка, вихід там, де остання
       const L = STAIR.options(best.R.filter(r => !r.f), best.R.filter(r => r.f), top && clipTo(top)), k = STAIR.pick(L, g.sk); if (!k || b.stair !== 'auto' && k.kind[0] !== b.stair[0]) return null; best.sks = STAIR.kinds(L).filter(c => c.sc > k.sc - 14).map(c => c.kind); best.sk = k; const q = best.links[0].L.find(x => x.b === 'stair' || x.a === 'stair'); if (q) { q.a = k.low.of.room; q.b = 'stair'; }
     }
@@ -1378,6 +1382,8 @@ var PLAN = (() => {
   const stairOpts = v => v.floors[1] ? STAIR.options(v.floors[0].rooms, v.floors[1].rooms, v.gene?.hd && v.floorsN === 1.5 ? clipTo(v.core) : null) : [];
   // спільна стіна двох кімнат: вісь, координата і чистий проміжок для дверей
   const span = (a, c) => { const e = GEO.shared(a, c), v = e.side[0] === 'x'; return { e, v, c: e.c, q: v ? [Math.max(a.net.y0, c.net.y0), Math.min(a.net.y1, c.net.y1)] : [Math.max(a.net.x0, c.net.x0), Math.min(a.net.x1, c.net.x1)] }; };
+  // чи є серед зв’язків двері, над якими скат нижчий за потрібне
+  const lowDoor = (L, R, top) => L.some(l => { if (/^stair/.test(l.a + l.b) || /stair2?$/.test(l.b)) return false; const z = span(R.find(r => r.k === l.a), R.find(r => r.k === l.b)), q = GEO.tallPart(top, z.v, z.c, ...z.q); return !q || q[1] - q[0] < Math.min(l.w, .8) + .24; });
   function detail(sol, rot, mir, dx, dy, b, wallT, ed, mans, sk, hd) {
     const comp = compass(b.street), T = r => move(xf(r, rot, mir), dx, dy), nF = Math.max(...sol.R.map(r => r.f)) + 1, floors = [], lost = [], dark = [], top = hd && mans ? GEO.grow(T(sol.core), wallT) : null; let bn = 0;
     for (let f = 0; f < nF; f++) {
@@ -1395,6 +1401,9 @@ var PLAN = (() => {
       const sunny = { S: 3, W: 2, E: 2, N: 0 }, put = (r, i, w, at, kind, sill, h) => windows.push({ room: r.k, side: i.side, c: i.c, at, w, kind, sill, h }), long = (p, z) => (z.hi - z.lo) - (p.hi - p.lo), best = (e, fn) => [...e].sort((p, z) => fn(z) - fn(p));
       // мансарда: дах нижчої частини (гараж, виступ) закриває стіну другого рівня, тому вікно ставимо там, де стіна вільна
       const free = L => L.flatMap(i => { const X = i.side[0] === 'x', s = i.side[1] === '+' ? 1 : -1; let P = [i]; for (const z of floors[0].rooms) { if (!(s > 0 ? (X ? z.x1 : z.y1) > i.c + .3 && (X ? z.x0 : z.y0) < i.c + 1.5 : (X ? z.x0 : z.y0) < i.c - .3 && (X ? z.x1 : z.y1) > i.c - 1.5)) continue; const lo = (X ? z.y0 : z.x0) - wallT - .6, hi = (X ? z.y1 : z.x1) + wallT + .6; P = P.flatMap(p => hi <= p.lo || lo >= p.hi ? [p] : [{ ...p, hi: lo }, { ...p, lo: hi }].filter(p => p.hi - p.lo > .7)); } return P; });
+      // фронтон мансарди: вікно ставимо там, де воно вміщається під скатом, і лише за потреби робимо його нижчим
+      const slope = f && top && hd > 1, onGable = i => slope && GEO.lies(top, i.side[0] === 'x');
+      const under = (i, sill, hs, w0, glass) => { const k = i.side[0] === 'x' ? 'y' : 'x', mid = (i.lo + i.hi) / 2; let b = null; for (const h of hs) { const m = (sill + h + .12 - HK) / GEO.HEAD.T, a = Math.max(i.lo + .2, top[k + '0'] + m), z = Math.min(i.hi - .2, top[k + '1'] - m), W = Math.floor((z - a) / .3 + 1e-6) * .3; if (W < .6) continue; const w = Math.min(W, glass ? Math.min(2.4, Math.max(.9, Math.ceil(glass / h / .3 - 1e-6) * .3)) : w0), c = { w, h, a, z, W, at: clamp(mid, a + w / 2, z - w / 2) }; if (!b || w * h > b.w * b.h + .05) b = c; if (!glass || w * h >= glass - .01) break; } return b; };
       for (const r of R) {
         let e = GEO.exterior(r, R).filter(i => i.hi - i.lo > .7); const q = RT[r.t]; if (!e.length) continue;
         if (f && mans) { const z = free(e); if (z.length) e = z; else if (!q.warm) continue; else dark.push(r.name); }
@@ -1407,6 +1416,7 @@ var PLAN = (() => {
           best(e, p => sunny[comp[p.side]] + Math.min(4, p.hi - p.lo) + (big && p.side === 'y+' ? 2 : 0) - (big && p.side === 'y-' ? 1 : 0)).forEach((i, n) => {
             const L = i.hi - i.lo, mid = (i.lo + i.hi) / 2;
             if (need <= .01 && !(big && n < 3 && L > 2.4)) return;
+            if (onGable(i)) { const c = under(i, .9, [1.5, 1.2, .9], 0, Math.max(need, 1.3)); if (!c) return; const w2 = Math.min(1.8, Math.ceil(need / 2 / c.h / .3 - 1e-6) * .3); if (need > c.w * c.h + .1 && c.z - c.a >= 2 * w2 + .6) { put(r, i, w2, c.a + w2 / 2, 'win', .9, c.h); put(r, i, w2, c.z - w2 / 2, 'win', .9, c.h); need -= 2 * w2 * c.h; } else { put(r, i, c.w, c.at, 'win', .9, c.h); need -= c.w * c.h; } return; }
             if (big && n === 0 && f === 0 && L > 2.9) { put(r, i, 2.4, L > 5.2 ? i.lo + L * .3 : mid, 'terrace', 0, 2.4); need -= 5.76; if (L > 5.2) { put(r, i, 1.5, i.lo + L * .74, 'win', .9, 1.5); need -= 2.25; } return; }
             if (L > 5 && need > 2.6) { const z = Math.min(1.8, Math.max(.9, Math.ceil(need / 2 / 1.5 / .3) * .3)); put(r, i, z, i.lo + L * .27, 'win', .9, 1.5); put(r, i, z, i.lo + L * .73, 'win', .9, 1.5); need -= z * 3; return; }
             const w = Math.min(Math.max(.9, Math.ceil(Math.max(need, 1.3) / 1.5 / .3 - 1e-6) * .3), 2.4, Math.floor((L - .4) / .3 + 1e-6) * .3); if (w < .6) return;
@@ -1414,8 +1424,8 @@ var PLAN = (() => {
           });
           // вільної від нижчого даху стіни замало для норми світла: кажемо про це
           if (f && mans && !dark.includes(r.name) && sum(windows.filter(w => w.room === r.k).map(w => w.w * w.h)) < r.area / 8 - .01) dark.push(r.name);
-        } else if (['bath', 'ensuite', 'boiler', 'wc'].includes(r.t)) { const i = e.sort(long)[0]; put(r, i, .6, (i.lo + i.hi) / 2, 'win', 1.5, .9); }
-        else if (r.t === 'stair' || r.t === 'corr') { const i = e.sort(long)[0]; put(r, i, .9, (i.lo + i.hi) / 2, 'win', f ? .9 : 1.2, 1.2); }
+        } else if (['bath', 'ensuite', 'boiler', 'wc'].includes(r.t)) { const L = e.sort(long); let i = L[0], c = null; if (slope) for (const x of L) { if (!onGable(x)) { i = x; break; } for (const [s, h] of [[1.5, .9], [1.5, .6], [1.2, .6], [.9, .6]]) if (c = under(x, s, [h], .6)) { c.s = s; break; } if (c) { i = x; break; } } if (c) put(r, i, c.w, c.at, 'win', c.s, c.h); else put(r, i, .6, (i.lo + i.hi) / 2, 'win', 1.5, .9); }
+        else if (r.t === 'stair' || r.t === 'corr') { const i = e.sort(long)[0], c = onGable(i) && under(i, .9, [1.2, .9], .9); if (c) put(r, i, c.w, c.at, 'win', .9, c.h); else put(r, i, .9, (i.lo + i.hi) / 2, 'win', f ? .9 : 1.2, 1.2); }
       }
       if (!ed && f === 1) stairDoors(floors[0], { rooms: R, doors }, sk, top);
       const E = ed && EDIT.openings(ed, f, R, windows); if (E) { doors.push(...E.doors); windows.splice(0, 999, ...E.windows); lost.push(...E.lost); }
@@ -1498,6 +1508,7 @@ var PLAN = (() => {
   const shapeName = Object.fromEntries(Object.entries(SHAPES).map(([k, v]) => [k, v.n])), floorName = { 1: 'один поверх', 1.5: 'з мансардою', 2: 'два поверхи' };
   function genes(b, floors, no) {
     const P = program(b, floors, no), n = P.lower.length, out = [], two = floors > 1, small = b.area / (two ? 2 : 1) < 85, sh = (b.shape === 'auto' ? (two ? ['rect', 'L'] : b.area > 135 ? ['rect', 'L', 'T', 'U', 'Z', ...(b.area > 165 ? ['H'] : [])] : ['rect', 'L', 'T', ...(b.area > 105 ? ['Z'] : [])]) : b.shape === 'X' ? [] : [b.shape]);
+    const tiny = floors === 1.5 && b.area < 118; // мала мансарда: дрібніший крок глибин, бо під скатом підходить менше розкладок
     const dAs = [...(small ? [2.8, 3.1] : []), ...(two ? [3.6, 4.1] : [3.4, 3.9, 4.4])], dBs = [0, ...(small ? [2.8, 3.1] : []), ...(two ? [3.6, ...(b.area < 135 ? [3.75] : []), 4.2, 4.9] : [3.4, 3.9, 4.4])], bi = P.lower.map((G, i) => /^bed/.test(G[0].k) ? i : -1).filter(i => i >= 0), mi = P.lower.findIndex(G => G[0].k === 'master');
     for (const shape of sh) for (const arch of ['end', 'corner']) {
       if (('TZH'.includes(shape) && arch === 'corner') || two && SHAPES[shape].one) continue;
@@ -1515,7 +1526,7 @@ var PLAN = (() => {
     if (two) { const pref = b.stair, dress = L => { // інші сходи потребують ширшої клітки, тому це окремі плани
       const v = (st, f) => L.filter(f).map(g => ({ ...g, st, sk: st })); if (pref !== 'auto') { const own = L.map(g => ({ ...g, sk: pref })); return pref[0] === 'U' ? own : [...v(pref, g => pref === 'C' || g.sch === 3), ...own]; }
       return [...L, ...(b.area >= 110 ? v('C', g => g.sch === 3 ? g.dA < 3.6 : g.dA < 3.7) : []), ...(b.area >= 115 ? v('L', g => g.sch === 3) : [])]; };
-      out.forEach(g => g.n1 = 1); if (b.beds < 5 && !b.garage && (b.shape === 'auto' || SHAPES[b.shape].k || b.shape === 'rect')) for (const dA of [3, 3.2, 3.5, 3.9]) for (const dB of [2.8, 3.1, 3.4, 3.8, 4.3]) for (const ord of b.kitchen === 'open' ? [0, 1] : [0, 1, 2, 3]) out.push({ sch: 3, floors, shape: b.shape === 'auto' ? 'rect' : b.shape, arch: 'core', dA, dB, ord, n1: 1, garage: null }); return dress(out); }
+      out.forEach(g => g.n1 = 1); if (b.beds < 5 && !b.garage && (b.shape === 'auto' || SHAPES[b.shape].k || b.shape === 'rect')) for (const dA of [...(tiny ? [2.8] : []), 3, 3.2, 3.5, 3.9]) for (const dB of [2.8, ...(tiny ? [2.95] : []), 3.1, ...(tiny ? [3.25] : []), 3.4, ...(tiny ? [3.6] : []), 3.8, 4.3]) for (const ord of b.kitchen === 'open' ? [0, 1] : [0, 1, 2, 3]) out.push({ sch: 3, floors, shape: b.shape === 'auto' ? 'rect' : b.shape, arch: 'core', dA, dB, ord, n1: 1, garage: null }); return dress(out); }
     const ids = new Set(P.lower.flat().flatMap(e => e.kind === 'stack' ? [e.inner.k, e.outer.k] : [e.k])), X = ['study', 'bed1'].filter(k => ids.has(k)), shp = b.shape === 'auto' ? ['rect', 'T', 'L', ...(b.area > 115 ? ['X'] : [])] : [b.shape], vr = [];
     for (const arch of ['hub', 'split']) for (const [left, xs] of [['P1', X], ['P2', ['']], ['P3', ['']], ['K', X]]) for (const x of xs) for (const right of arch === 'hub' ? ['none', 'K1', 'bands'] : ['bands']) {
       if (b.garage && right !== 'bands') continue; if (P.kitchen && right === 'K1') continue;
@@ -1565,8 +1576,15 @@ var PLAN = (() => {
   }
   const again = (z, b) => { z.variants.forEach(v => v.missed = missed(v, b)); return z; };
   function generateB(brief, opt) {
-    const r = generateA(brief, opt), b = r.brief; if (r.variants.length || r.stats.solved || r.stats.max) return r;
-    const at = (k, o) => generateA({ ...b, area: b.area * k }, o), low = r.stats.min / b.area || 0, near = (low, no) => { const t0 = Date.now(); for (const k of no ? [1, .985, 1.015, .97, 1.03, .955, 1.05] : [.985, 1.015, .97, 1.03, .955, 1.05]) { if (low > k * 1.06) continue; if (Date.now() - t0 > (no ? 5000 : 3000)) break; const z = at(k, no ? { ...opt, no } : opt), L = z.variants.filter(v => Math.abs(v.net / b.area - 1) <= .09); if (L.length) return { ...z, variants: L, brief: b, note: [z.note, k === 1 ? '' : `Рівно ${Math.round(b.area)} м² на ці кімнати не розкладається, тому показано найближчі плани.`].filter(Boolean).join(' ') }; } return null; };
+    const r = generateA(brief, opt), b = r.brief, at = (k, o) => { const z = generateA({ ...b, area: b.area * k }, o); if (k !== 1) for (const v of z.variants) v.gene = { ...v.gene, ak: k }; return z; };
+    if (r.variants.length) { // мала мансарда: один-два плани доповнюємо трохи більшими й кажемо, що рівно не виходить
+      const many = opt.count === undefined || opt.count >= 3, V = r.variants, dim = v => v.gene.arch + v.dims.map(x => Math.round(x * 2)).join() + v.floors.flatMap(F => F.rooms).map(x => x.k + Math.round(x.area)).sort().join();
+      if (many && !opt.only && b.floors === 1.5 && b.area < 118 && V.length < 3) for (const k of [1.03, 1.06, .97]) { for (const v of at(k, { ...opt, ms: 400 }).variants) if (V.length < 3 && Math.abs(v.net / b.area - 1) <= .09 && !V.some(x => dim(x) === dim(v))) V.push(v); if (V.length > 2) break; }
+      V.forEach((v, i) => v.id = 'В' + (i + 1)); if (!r.note && b.floors === 1.5 && V.every(v => Math.abs(v.net / b.area - 1) > .04)) r.note = `Рівно ${Math.round(b.area)} м² на ці кімнати не розкладається, тому показано найближчі плани.`;
+      return V.some(v => v.gene.ak) ? again(r, b) : r;
+    }
+    if (r.stats.solved || r.stats.max) return r;
+    const low = r.stats.min / b.area || 0, near = (low, no) => { const t0 = Date.now(); for (const k of no ? [1, .985, 1.015, .97, 1.03, .955, 1.05] : [.985, 1.015, .97, 1.03, .955, 1.05]) { if (low > k * 1.06) continue; if (Date.now() - t0 > (no ? 5000 : 3000)) break; const z = at(k, no ? { ...opt, no } : opt), L = z.variants.filter(v => Math.abs(v.net / b.area - 1) <= .09); if (L.length) return { ...z, variants: L, brief: b, note: [z.note, k === 1 ? '' : `Рівно ${Math.round(b.area)} м² на ці кімнати не розкладається, тому показано найближчі плани.`].filter(Boolean).join(' ') }; } return null; };
     // менших за найменшу досяжну площу не пробуємо, а на пошук відводимо кілька секунд
     const z0 = near(low); if (z0) return again(z0, b);
     // мало місця: спершу жертвуємо гардеробною й санвузлом при спальні, а не спальнями, і кажемо про це
@@ -1589,9 +1607,9 @@ var PLAN = (() => {
     const sc = SC && SC.id === idS(b) ? SC.m : null;
     for (const f of b.floors === 'auto' ? [1, 1.5, 2] : [b.floors]) {
       if (f > 1 && b.area < 75) continue;
-      const PP = {}, Pg = g => PP[g.st || 'U'] ||= program(b, f, opt.no, g.st), G = genes(b, f, opt.no).map(g => ({ ...g, hd: 1, ...(opt.no ? { no: opt.no } : {}) })).map(g => ({ g, q: quick(g, b, Pg(g)) })).filter(x => x.q < 2.8).sort((x, y) => x.q - y.q), per = {};
+      const PP = {}, Pg = g => PP[g.st || 'U'] ||= program(b, f, opt.no, g.st), G = genes(b, f, opt.no).map(g => ({ ...g, hd: 2, ...(opt.no ? { no: opt.no } : {}) })).map(g => ({ g, q: quick(g, b, Pg(g)) })).filter(x => x.q < 2.8).sort((x, y) => x.q - y.q), per = {};
       for (const { g } of G) {
-        const k = [g.shape, g.arch, g.garage, !g.dB, g.left, g.right, g.st].join(); per[k] = (per[k] || 0) + 1; if (per[k] > (g.st && b.stair === 'auto' ? 14 : SHAPES[g.shape].k ? 220 : g.sch ? 25 : f > 1 ? 40 : b.garage ? 50 : 90)) continue;
+        const k = [g.shape, g.arch, g.garage, !g.dB, g.left, g.right, g.st].join(); per[k] = (per[k] || 0) + 1; if (per[k] > (g.st && b.stair === 'auto' ? 14 : SHAPES[g.shape].k ? 220 : g.sch ? f === 1.5 && b.area < 118 ? 60 : 25 : f > 1 ? 40 : b.garage ? 50 : 90)) continue;
         const z = sc ? sc.get(f + JSON.stringify(g)) : undefined; if (opt.only && z === undefined) continue; yield { g, f, z };
       }
     }
@@ -4406,12 +4424,30 @@ ${Object.entries(TECH.options()).map(([k, o]) => `${k}: ${Object.entries(o).map(
     if (/^(ок|окей|добре|супер|клас|чудово|зрозуміло|ясно|все ок)[\s.!)]*$/.test(s)) return 'Добре. План лишається як є.';
     const neg = s.match(/^(?:\S+\s+)?[-−–]\s?(\d+(?:\.\d+)?)\s*(спал|санвуз|ванн|поверх|кімнат|м2|м²|кв)/) || s.match(/(?:^|\s)(0)\s+(спал|санвуз|поверх)/); if (neg && !/\d\s?[-−–]\s?\d/.test(s) && s.length < 40) { const b = core.S.brief, k = /спал/.test(neg[2]) ? ['спалень', b.beds] : /санвуз|ванн/.test(neg[2]) ? ['санвузлів', b.baths] : null; return `Такого числа не буває, тому план не змінено.${k ? ` Зараз ${k[0]}: ${k[1]}.` : ''} Напишіть додатне число${k && k[0] === 'спалень' ? ', наприклад «3 спальні», або «прибери спальню»' : ''}.`; }
     if (has && s.length < 70 && /підвал|погріб|льох|цокольн\S* поверх/.test(s) && !/\d\s*(м2|м²|кв|спал)|без /.test(s)) { ui.btn = [['Додати комору', 'Додай комору']]; return 'Підвал програма не рахує, тому план і сума не змінилися. Йому потрібні геологія, рівень ґрунтових вод і окремий розрахунок стін, це робить конструктор. Для зберігання можу додати комору на першому поверсі.'; }
+    const SA = has && s.length < 70 && !/\d\s*(м2|м²|кв|спал)|без /.test(s) && s.match(/(?:^|\s)(саун|лазн|бан[яюіи](?=[\s,.!?]|$)|хамам|басейн|джакузі)/); if (SA) { const w = /саун/.test(SA[1]) ? 'Сауну' : /басейн/.test(SA[1]) ? 'Басейн' : /джак/.test(SA[1]) ? 'Джакузі' : /хамам/.test(SA[1]) ? 'Хамам' : 'Лазню', pool = /Басейн|Джакузі/.test(w); if (!pool && !core.S.brief.pantry) ui.btn = [['Додати комору', 'Додай комору']]; return `${w} програма не рахує, тому план і сума не змінилися. ${pool ? 'Тут потрібні окремі чаша, фільтрація й осушення повітря, це робить профільна фірма.' : 'Тут потрібні піч, пароізоляція, витяжка й окремий захист проводки, це робить профільний майстер.'}${pool ? '' : core.S.brief.pantry ? ' Місце під неї можна взяти з комори, вона вже є на плані.' : ' Щоб лишити під неї місце, можу додати комору біля мокрих кімнат: її потім можна обладнати.'}`; }
     return null;
+  }
+  // «зменш коридор»: ширина тримається норми, тому шукаємо варіант, де коридорів менше
+  function corrCmd(core, s, ui, show) {
+    if (!/коридор|(^|\s)хол(и|у|ів|л)?(\s|$|[.,!])/.test(s) || !/зменш|менш|скорот|звуз|вужч|прибер|забер|завелик|задовг|збільш|більш|розшир|ширш/.test(s) || /двер|вікн/.test(s)) return ''; const of = v => v.floors.flatMap(F => F.rooms).filter(r => r.t === 'corr'), S = v => of(v).reduce((a, r) => a + r.area, 0), v = core.cur(), L = of(v), f = ENG.f; show('plan');
+    if (!L.length) return 'Коридору на цьому плані немає: кімнати виходять у передпокій і вітальню.'; const w = Math.min(...L.map(r => Math.min(r.net.x1 - r.net.x0, r.net.y1 - r.net.y0))), a = S(v), now = `${L.map(r => `${r.name}: ${f(r.area, 1)} м²`).join(', ')}, ширина ${f(w, 2)} м.`;
+    if (/збільш|більш|розшир|ширш/.test(s)) return `${now} Для двох людей, що розминаються, цього досить. Ширше можна зробити вручну: «Правити план», потім потягніть стіну коридору.`;
+    const B = core.S.variants.map((x, i) => ({ i, s: S(x), n: x.net })).filter(x => x.i !== core.S.sel && x.s < a - Math.max(1.5, a * .1) && Math.abs(x.n / v.net - 1) < .06).sort((x, y) => x.s - y.s)[0], norm = w < 1.75 ? 'За нормою він має бути не вужчий за 1,5 м, тому звузити його нікуди.' : `За нормою досить 1,5 м, стіну можна посунути в режимі «Правити план».`;
+    if (B) { ui.btn = [[`Відкрити варіант ${B.i + 1}`, `Відкрий варіант ${B.i + 1}`]]; return `${now} ${norm} Менше коридорів у варіанті ${B.i + 1}: ${f(B.s, 1)} м² замість ${f(a, 1)} м².`; }
+    ui.btn = [['Зменшити площу', 'Зроби будинок меншим']]; return `${now} ${norm} Серед підібраних варіантів такої площі помітно менших коридорів немає. Вони коротшають, коли в будинку менше кімнат або менша площа.`;
+  }
+  // «прибери двері в кухню»: двері стають відкритим проходом, а вхід у кімнату лишається
+  function doorCmd(core, s, show) {
+    const m = s.match(/(?:прибер|прибра|видал|забер|зніми|знят|викин)\S*\s+(?:\S+\s+)?двер\S*(?:\s+(?:(?:в|у|до|на|з|із|зі|від)\s+)?(.+?))?[\s.!?]*$/) || s.match(/(?:^|\s)без\s+двер\S*\s+(?:в|у|до|на)\s+(.+?)[\s.!?]*$/); if (!m) return ''; if (!m[1]) return 'Які двері прибрати? Напишіть кімнату, наприклад: «прибери двері в кабінет».';
+    let r; try { r = core.findRoom(m[1].trim()); } catch (e) { return e.message; } show('plan'); const k = r.k, F = () => core.cur().floors.find(F => F.rooms.some(x => x.k === k)), f = core.cur().floors.indexOf(F()), T = q => F().rooms.find(x => x.k === q)?.t, main = ['corr', 'hall', 'living', 'lounge', 'kitchen'], low = r.name.toLowerCase();
+    const idx = () => F().doors.findIndex(d => d.kind !== 'open' && (d.a === k || d.b === k) && main.includes(T(d.a === k ? d.b : d.a))); if (idx() < 0) return `${r.name}: дверей там немає, прохід уже відкритий.`;
+    if (['bath', 'ensuite', 'wc', 'boiler', 'bed', 'master', 'garage'].includes(r.t)) return `${r.name}: ці двері потрібні, тому я їх лишив. ${r.t === 'boiler' || r.t === 'garage' ? 'Вони відділяють приміщення від житла.' : 'Без них немає ні тиші, ні приватності.'} Якщо двері заважають, їх можна зробити розсувними або посунути: «Правити план», потім натисніть на двері.`;
+    const t = core.est().total; let n = 0; try { for (let i; (i = idx()) >= 0 && n < 6; n++) core.edit({ t: 'door', f, i, kind: 'open' }); } catch (e) { if (!n) return e.message; } const d = core.est().total - t; return `Двері прибрано, тепер там відкритий прохід: ${low}. Вартість: ${ENG.num(core.bill().total)} грн${Math.abs(d) < 1 ? '' : d < 0 ? `, дешевше на ${ENG.num(-d)} грн` : `, дорожче на ${ENG.num(d)} грн`}.`;
   }
   // «дві спальні по 14»: змінити площу двох спалень, а не їх кількість
   function bedsBy(core, text) {
-    const s = INTENT.norm(text).trim().replace(/[.!?]+$/, ''), m = s.match(/^(?:(?:зроб|хочу|нехай|хай|постав|збільш|зменш|потрібн)\S*\s+)?(?:(\d|всі|усі|обидв\S*)\s+)?(?:дитяч\S*\s+)?(?:спальн\S*|спален|дитяч\S*)\s+(?:по|до)\s+(\d+(?:\.\d+)?)\s*(?:м2|м²|м\.?\s?кв\S*|кв\S*|метр\S*)?(?:\s+кожн\S*)?$/); if (!m || !m[1]) return null;
-    const a = +m[2], L = core.cur().floors.flatMap(F => F.rooms).filter(r => r.t === 'bed' || r.t === 'master'), n = /^\d/.test(m[1]) ? +m[1] : /обидв/.test(m[1]) ? 2 : L.length; if (n > L.length || n < 1) return null; if (a < 7 || a > 40) return `Спальня ${ENG.f(a, 1)} м² не підходить: розумні межі від 9 до 30 м².`;
+    const s = INTENT.norm(text).trim().replace(/[.!?]+$/, ''), m = s.match(/^(?:(?:зроб|хочу|нехай|хай|постав|збільш|зменш|потрібн)\S*\s+)?(?:(\d|всі|усі|обидв\S*)\s+)?(?:дитяч\S*\s+)?(?:спальн\S*|спален|дитяч\S*)\s+(?:по|до)\s+(\d+(?:\.\d+)?)\s*(?:м2|м²|м\.?\s?кв\S*|кв\S*|метр\S*)?(?:\s+кожн\S*)?$/); if (!m || !m[1] && !/(спальні|спален|дитячі)\s+по\s/.test(m[0])) return null; if (!m[1]) m[1] = 'всі';
+    const a = +m[2], L = core.cur().floors.flatMap(F => F.rooms).filter(r => r.t === 'bed' || r.t === 'master' && !/дитяч/.test(m[0])), n = /^\d/.test(m[1]) ? +m[1] : /обидв/.test(m[1]) ? 2 : L.length; if (n > L.length || n < 1) return null; if (a < 7 || a > 40) return `Спальня ${ENG.f(a, 1)} м² не підходить: розумні межі від 9 до 30 м².`;
     const P = [...L].sort((x, y) => (x.t === 'master') - (y.t === 'master') || Math.abs(x.area - a) - Math.abs(y.area - a)).slice(0, n), was = Object.fromEntries(P.map(r => [r.k, r.area])); let err = ''; for (let i = 0; i < 2; i++) for (const r of P) { const z = core.cur().floors.flatMap(F => F.rooms).find(z => z.k === r.k); if (z && Math.abs(z.area - a) < .3) continue; try { core.resize(r.k, a); } catch (e) { err = e.message; } }
     const R = core.cur().floors.flatMap(F => F.rooms), now = P.map(r => R.find(z => z.k === r.k)).filter(Boolean), far = now.filter(r => Math.abs(r.area - a) > .5); return `${now.map(r => `${r.name}: було ${ENG.f(was[r.k])} м², стало ${ENG.f(r.area)} м².`).join('\n')}\nСпалень лишилося ${R.filter(r => r.t === 'bed' || r.t === 'master').length}.${far.length ? ` Рівно по ${ENG.f(a, 1)} м² у цьому контурі не виходить: ${far[0].area > a ? 'зменште' : 'збільште'} площу будинку або візьміть інший варіант.` : ''}${err && !now.length ? ' ' + err : ''} Вартість: ${ENG.num(core.bill().total)} грн.`;
   }
@@ -4429,6 +4465,12 @@ ${Object.entries(TECH.options()).map(([k, o]) => `${k}: ${Object.entries(o).map(
     const spec = { ...INTENT.specOf(INTENT.norm(text)), ...(lvl ? { tier: lvl } : {}) };
     // переставити кімнати чи санвузли на місці, без нових планів
     if (core.cur() && core.S.mode !== 'inner') { const mv = moveCmd(core, s, show, ui); if (mv) return mv; }
+    if (core.cur() && core.S.mode !== 'inner') { const x = corrCmd(core, INTENT.norm(text).trim(), ui, show) || doorCmd(core, INTENT.norm(text).trim(), show); if (x) return x; }
+    // «три спальні по 14 і кабінет»: спершу кімнати, потім площі, і звіт, що вийшло насправді
+    const BP = core.S.mode !== 'inner' && INTENT.bedsPer(INTENT.norm(text)); if (BP && BP.a >= 9 && BP.a <= 30) {
+      const { money: _m, ...p } = INTENT.facts(BP.rest); delete p.areas?.master; delete p.areas?.bed1; const F0 = INTENT.facts(text), kinds = BP.kids ? 'дитячі' : 'спальні'; if (Object.keys(p).length || !core.cur()) {
+        if (BP.n) p.beds = Math.min(7, BP.n + (BP.kids ? 1 : 0)); else if (F0.beds) p.beds = F0.beds; const nb = p.beds || core.S.brief.beds, A = { ...(p.areas || {}), ...(BP.kids ? {} : { master: BP.a }) }; for (let i = 1; i < nb; i++) A['bed' + i] = BP.a; p.areas = A; await tick();
+        const was = core.cur(), out = remade(core, p, spec, show); if (!core.cur() || core.cur() === was || core.S.brief.beds !== nb) return out; await tick(); const bb = bedsBy(core, `всі ${kinds} по ${BP.a}`); show('plan'); return out.replace(/\nМожна написати, наприклад[^\n]*$/, '') + (bb ? '\n' + bb : ''); } }
     if (core.cur() && core.S.mode !== 'inner') { await tick(); const bb = bedsBy(core, text); if (bb) { show('plan'); return bb; } }
     const RC = core.cur() && INTENT.roomCmd(text); if (RC) {
       let r; try { r = core.findRoom(RC.room); } catch (e) { if (RC.to === undefined || !/кабінет|комор|гардероб|гараж|окрем/.test(RC.room)) return e.message; }
@@ -4447,7 +4489,7 @@ ${Object.entries(TECH.options()).map(([k, o]) => `${k}: ${Object.entries(o).map(
       return err || 'На цій стіні немає вільного місця.'; }
     const ans = INTENT.reply(text, core); if (ans) { show(ans.tab); return ans.text; }
     if (m = s.match(/(?:^|\s)варіант\S*\s*№?\s*(\d)/)) { try { core.select(+m[1] - 1); show('plan'); return `Відкрив варіант ${m[1]}: ${core.cur().title.toLowerCase()}, ${ENG.f(core.quant().S)} м², ${money()}.\nПлюси: ${core.cur().pros.join('; ')}.` + (core.cur().cons.length ? `\nМінуси: ${core.cur().cons.join('; ')}.` : ''); } catch (e) { return e.message; } }
-    const { money: _, ...p } = INTENT.facts(text), w0 = core.cur() && core.quant().S; if (said) p.area = said.area; if (Object.keys(p).length) { await tick(); const un = [[/підвал|погріб|льох|цокольн\S* поверх/, 'Підвал'], [/басейн/, 'Басейн']].filter(([re]) => re.test(s) && PLAN.want(s, re.source) !== false).map(x => x[1]), tail = un.length ? `\n${un.join(' і ')} програма не рахує: у планах і сумі цього немає.` : ''; return remade(core, p, spec, show, said ? `Площа: було ${ENG.f(w0, 0)} м², просили близько ${said.area} м². ` : '') + tail; }
+    const { money: _, ...p } = INTENT.facts(text), w0 = core.cur() && core.quant().S; if (said) p.area = said.area; if (Object.keys(p).length) { await tick(); const un = [[/підвал|погріб|льох|цокольн\S* поверх/, 'Підвал'], [/басейн/, 'Басейн'], [/саун|лазн/, 'Сауну']].filter(([re]) => re.test(s) && PLAN.want(s, re.source) !== false).map(x => x[1]), tail = un.length ? `\n${un.join(' і ')} програма не рахує: у планах і сумі цього немає.` : ''; return remade(core, p, spec, show, said ? `Площа: було ${ENG.f(w0, 0)} м², просили близько ${said.area} м². ` : '') + tail; }
     if (Object.keys(spec).length) { const t = core.est()?.total || 0; core.setSpec(spec); if (!core.cur()) return 'Комплектацію змінено.'; const d = core.est().total - t; return `Комплектацію змінено. Вартість: ${money()} (${d >= 0 ? 'дорожче' : 'дешевше'} на ${ENG.num(Math.abs(d))} грн).`; }
     if (/кошторис|ціна|скільки|варт|кошту/.test(s) && core.cur()) { const e = core.est(); show('cost'); return `Разом ${money()}: матеріали ${ENG.num(e.m)}, роботи ${ENG.num(e.l)}. Найімовірніше ${ENG.range(e).text}. Це ${ENG.num(e.perM2)} грн за м². Стадія: ${ENG.stages[core.S.spec.stage]}.`; }
     if (/порівня\S* технолог|технологі\S* (стін|будів)|з чого (краще |дешевше )?будув/.test(s) && core.cur() && core.S.mode !== 'inner') { const L = core.compare().filter(x => x.ok); show('cost'); return 'Найдешевші технології для цього плану:\n' + L.slice(0, 6).map(x => `${x.sh}: ${ENG.num(x.total)} грн, близько ${x.days} робочих днів.`).join('\n') + '\nУсі технології є у вкладці «Кошторис».'; }
@@ -4633,6 +4675,11 @@ var INTENT = (() => {
 
   /* ---------- завдання на будинок ---------- */
   const W2 = '(\\d+(?:\\.\\d+)?)\\s*(?:м\\s*)?(?:на|[xх×*])\\s*(\\d+(?:\\.\\d+)?)';
+  // «три спальні по 14», «спальні по 14 і кабінет»: скільки, по скільки й решта фрази
+  function bedsPer(s) {
+    const m = s.match(/(?:(\d|всі|усі|обидв\S*)\s+)?(?:(дитяч\S*)\s+)?(спальн[іи]|спален[ьи]?|дитяч[іи])\s+(?:площею\s+)?по\s+(\d+(?:\.\d+)?)(?![\d.]*\s*(?:грн|тис|шт))\s*(?:м2|м²|м\.?\s?кв\S*|кв\S*|метр\S*|м(?=[\s,.]))?(?:\s+кожн\S*)?/); if (!m) return null;
+    return { n: /^\d/.test(m[1] || '') ? +m[1] : /обидв/.test(m[1] || '') ? 2 : 0, a: +m[4], kids: !!m[2] || /^дит/.test(m[3]), rest: (s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length)).replace(/\s+/g, ' ') };
+  }
   function facts(text) {
     const s = norm(text), o = PLAN.parse(s), plot = o.plot || {}; let m; delete o.plot; delete o.budget;
     if (/^\s*плот|трапец|ділянк\S* (?:неправильн|скісн)/.test(s)) plot.shape = plot.shape === 'L' ? 'L' : 'trap'; if (Object.keys(plot).length) o.plot = plot;
@@ -4645,7 +4692,7 @@ var INTENT = (() => {
     if (/без мансард|мансард\S* не /.test(s)) { if (o.floors === 1.5 || o.floors === 1 && !/1\s*-?\s*поверх|одноповерх/.test(s)) delete o.floors; } else if (/1\.5\s*поверх|півтораповерх/.test(s)) o.floors = 1.5;
     if (/без (друг|2)\S* поверх|все на 1|на 1 рівн/.test(s)) o.floors = 1; else if (!o.floors && /друг\S* поверх|2-?й поверх|дворівнев|на 2 рівн|двохповерх/.test(s)) o.floors = 2;
     for (const [k, re] of [['garage', 'гараж'], ['study', 'кабінет|робоч\\S* кімнат'], ['pantry', 'комор'], ['wardrobe', 'гардероб'], ['ensuite', 'майстер-?спальн|(?:санвуз|ванн|душ)\\S* (?:при|у|в|біля) спальн'], ['riser', '(?:один|одним|єдин)\\S* стояк|(?:санвуз|ванн|туалет)\\S* (?:один )?(?:над|під) (?:одним|іншим|санвуз|туалет|ванн)']]) { const v = want(s, re); if (v !== undefined) o[k] = v; }
-    const ar = {}; for (const [k, re] of [['living', 'вітальн'], ['kitchen', 'кухн'], ['master', 'головн\\S* спальн|спальн\\S* батьків'], ['garage', 'гараж'], ['study', 'кабінет'], ['bed1', 'дитяч']]) if ((m = s.match(new RegExp('(?:' + re + ')\\S*(?: на| до| площею| десь| метрів)*\\s+(\\d{1,2}(?:\\.\\d+)?)(?!\\d|\\.\\d|\\s*(?:спал|поверх|санв|млн|тис|авт|маш|сот|на |[xх×]|мм))'))) && +m[1] >= 5) ar[k] = +m[1]; if (Object.keys(ar).length) o.areas = ar;
+    const ar = {}; for (const [k, re] of [['living', 'вітальн'], ['kitchen', 'кухн'], ['master', 'головн\\S* спальн|спальн\\S* батьків'], ['garage', 'гараж'], ['study', 'кабінет'], ['bed1', 'дитяч(?!і)']]) if ((m = s.match(new RegExp('(?:' + re + ')\\S*(?: на| до| площею| десь| метрів)*\\s+(\\d{1,2}(?:\\.\\d+)?)(?!\\d|\\.\\d|\\s*(?:спал|поверх|санв|млн|тис|авт|маш|сот|на |[xх×]|мм))'))) && +m[1] >= 5) ar[k] = +m[1]; const by = bedsPer(s); if (by && by.a >= 9 && by.a <= 30) { const n = by.n || o.beds || 0; if (n) { if (!by.kids) ar.master = by.a; for (let i = 1; i < n; i++) ar['bed' + i] = by.a; } } if (Object.keys(ar).length) o.areas = ar;
     const C = [['суглин', 'суглинок'], ['супіс', 'супісок'], ['глин', 'глина'], ['торф|насипн', 'насипний або торф'], ['дрібн\\S* піс', 'пісок дрібний'], ['піщан|(?:ґрунт|земл)\\S* пісо', 'пісок середній']], so = C.find(([r]) => new RegExp('\\s(?:' + r + ')').test(s)); if (so) o.soil = so[1];
     if (/магістрал|жвав\S* вулиц/.test(s)) o.streetType = 'магістральна';
     const s2 = s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1'); if (m = s2.match(/бюджет\S*[^\d]{0,25}(\d{5,9})(?!\d|\s*(?:млн|тис|\$|дол|usd|бакс|€|євро))/)) o.budget = +m[1];
@@ -4744,7 +4791,10 @@ var INTENT = (() => {
   function roomCmd(text) {
     const s = norm(text).trim().replace(/[.!?]+$/, ''), V = '(?:(?:будь ласка,? )?(зроб|збільш|зменш|змін|розшир|звуз|дода|додай|відріж|забер|хочу|нехай|хай|постав)\\S*\\s+)?', N = '(\\d+(?:\\.\\d+)?)\\s*(м2|м²|м\\.?\\s?кв\\S*|кв\\S*|метр\\S*(?:\\s+квадратн\\S*)?|м|%|відсот\\S*)?', TAIL = '\\s*(?:(більш|менш)\\S*)?(?:,? будь ласка)?$';
     let m = s.match(new RegExp('^' + V + "(?:площ\\S*\\s+)?([а-яіїєґ' -]+?(?: \\d(?= (?:до|на|площею|=|:|\\d)))?)\\s*(до|на|площею|буде|має бути|=|:|-|—)?\\s*" + N + TAIL)), q; if (m) q = { v: m[1], room: m[2], p: m[3], n: m[4], u: m[5], c: m[6] };
-    else if (m = s.match(new RegExp('^' + V + '(?:на\\s+)?' + N + "\\s+(?:(?:до|у|в|від|з)\\s+)?([а-яіїєґ' -]+?(?: \\d)?)$")) ) { if (!m[3] || !/збільш|зменш|розшир|звуз|дода|додай|відріж|забер/.test(m[1] || '')) return null; q = { v: m[1], p: 'на', n: m[2], u: m[3], room: m[4] }; } else return null;
+    else if (m = s.match(new RegExp('^' + V + '(?:на\\s+)?' + N + "\\s+(?:(?:до|у|в|від|з)\\s+)?([а-яіїєґ' -]+?(?: \\d)?)$")) ) { if (!m[3] || !/збільш|зменш|розшир|звуз|дода|додай|відріж|забер/.test(m[1] || '')) return null; q = { v: m[1], p: 'на', n: m[2], u: m[3], room: m[4] }; }
+    else if (m = s.match(/^(?:будь ласка,? )?(збільш|зменш|розшир|звуз)\S*\s+(?:площ\S*\s+)?([а-яіїєґ' -]+?)(?:,? будь ласка)?$/)) q = { v: m[1], n: 15, u: '%', room: m[2] }; else return null;
+    // «збільш спальню 2»: це номер кімнати, а не площа
+    if (/збільш|зменш|розшир|звуз/.test(q.v || '') && !q.p && !q.u && +q.n <= 6 && /^\d$/.test(q.n)) q = { ...q, room: q.room + ' ' + q.n, n: 15, u: '%' };
     if (!RW.test(q.room) || /будин|ділянк|хат|спален|\sі\s|\sта\s|окрем/.test(q.room)) return null; const down = /зменш|звуз|відріж|забер/.test(q.v || '') || /^менш/.test(q.c || ''), up = /збільш|розшир|дода/.test(q.v || '') || /^більш/.test(q.c || ''), pct = /%|відсот/.test(q.u || ''), n = +q.n, room = q.room.replace(/^(мені|нам|площу)\s+/, '').trim();
     if (pct) return up || down ? { room, pct: down ? -n : n } : null; return (up || down) && (q.p === 'на' || /дода|відріж|забер/.test(q.v || '')) ? { room, by: down ? -n : n } : { room, to: n };
   }
@@ -4822,7 +4872,7 @@ var INTENT = (() => {
     if (T.kind === 'all') { const L = core.est().mat.flatMap(x => x.items).filter(i => i.unit === 'м³' && /^бетон/i.test(i.name)), V = L.reduce((a, i) => a + i.qty, 0); return { done: true, text: L.length ? `Бетон на ваш будинок, разом ${f(V, 1)} м³:\n` + L.map(i => `${i.name}: ${f(i.qty, 1)} м³, ${ENG.num(Math.round(i.sum))} грн`).join('\n') : 'У кошторисі цього будинку немає товарного бетону.' }; }
     const K = TASKS[T.kind], q = K.Q.find(q => T.v[q.k] === undefined); if (!q) return { done: true, text: K.run(T.v, core) }; return { text: (T.err || '') + q.q, opts: q.o.map(x => typeof x === 'number' ? `${String(x).replace('.', ',')} ${q.u}` : x) };
   }
-  return { norm, roomCmd, countCmd, reply, facts, specOf, local, isHouse, extra, prompt, read, ok, opts, GN, TASKS, task, answer, step };
+  return { bedsPer, norm, roomCmd, countCmd, reply, facts, specOf, local, isHouse, extra, prompt, read, ok, opts, GN, TASKS, task, answer, step };
 })();
 
 /* Відповіді на прості прохання без ШІ: дешевше, менше, скасувати, що краще, дозволи. Глобальний об'єкт TALK. */
@@ -4864,7 +4914,9 @@ var TALK = (() => {
       if (z) { btn(L.filter(x => x[0] !== core.S.spec.stage).map(x => [`Рахувати: ${x[1].toLowerCase()}`, `Рахуй до стадії «${x[1].toLowerCase()}»`, { stage: x[0] }])); const U1 = t => t[0].toUpperCase() + t.slice(1); return `${U1(z[1])}: ${g(z[2])}${core.quant().S ? `, це ${g(z[2] / core.quant().S)} за м²` : ''}.\nДля порівняння, той самий будинок:\n` + L.map(x => `${U1(x[1])}: ${g(x[2])}${x[0] === core.S.spec.stage ? ' (зараз у кошторисі)' : ''}.`).join('\n'); }
     }
     if (/висот|стел/.test(s) && !/дах|паркан|сходин|цокол/.test(s)) { // висота кімнат: спитати або змінити
-      const H = core.S.spec.height, q = s.match(/(\d(?:\.\d+)?)\s*(м|метр)?/), n = q && +q[1], two = v.floors.length > 1; if (n >= 2.4 && n <= 4 && !/як(а|і)\s|скільки/.test(s)) { const t = core.est().total; core.setSpec({ height: n }); const d = core.est().total - t; return `Висота кімнат: ${f(core.S.spec.height, 2)} м, була ${f(H, 2)} м. Вартість: ${g(core.est().total)}${Math.abs(d) < 1 ? '' : d > 0 ? `, дорожче на ${g(d)}` : `, дешевше на ${g(-d)}`}.`; }
+      const H = core.S.spec.height, q = s.replace(/\d+(?:-?\S{1,3})?\s*поверх\S*/g, ' ').match(/(\d+(?:\.\d+)?)\s*(мм|см|м|метр)?/), by = q && /(^|\s)на\s+\d/.test(s) && /вищ|нижч|підн|підвищ|збільш|зменш|опуст|зниз/.test(s), raw = q && +q[1] / (q[2] === 'мм' || !q[2] && q[1] >= 1000 ? 1000 : q[2] === 'см' || !q[2] && q[1] >= 100 ? 100 : 1), n = by ? Math.round((H + (/нижч|зменш|опуст|зниз/.test(s) ? -raw : raw)) * 100) / 100 : raw, two = v.floors.length > 1, ask = /як(а|і)\s|скільки/.test(s);
+      if (n && !ask && (n < 2.5 || n > 3.6) && (/стел/.test(s) || !/будин|хат|вікн|двер|фронтон|кімнат\S* \d/.test(s))) { const e = n > 3.6 ? 3.6 : 2.5; btn([[`Стелі ${f(e, 1)} м`, `Стелі ${f(e, 1)} м`]]); return `Висота ${f(n, 2)} м не підходить: програма рахує стелі від 2,5 до 3,6 м. ${n > 3.6 ? 'Для вищих стін потрібен окремий розрахунок конструктора.' : 'Нижча стеля для житлової кімнати замала за нормами.'} Зараз ${f(H, 2)} м, план не змінено.`; }
+      if (n && !ask && n >= 2.5 && n <= 3.6) { const t = core.est().total; core.setSpec({ height: n }); const d = core.est().total - t; return `Висота кімнат: ${f(core.S.spec.height, 2)} м, була ${f(H, 2)} м. Вартість: ${g(core.est().total)}${Math.abs(d) < 1 ? '' : d > 0 ? `, дорожче на ${g(d)}` : `, дешевше на ${g(-d)}`}.`; }
       if (/як(а|і)\s|скільки|\?/.test(s)) return `Висота стелі: ${f(H, 2)} м від підлоги${two ? core.quant().mans ? '. На мансарді стеля біля зовнішніх стін нижча, від 1,3 м' : ' на кожному поверсі' : ''}. Щоб змінити, напишіть, наприклад: «стелі 3 м».`;
     }
     const m = isBest(s) && TOP.find(([, re]) => re.test(s)); if (m) { const r = best(core, m[0], m[2]); if (r) { btn(r.btn); return r.text; } }
@@ -5210,7 +5262,7 @@ var TUI = (() => {
 var ASK = (() => {
   const FL = { auto: 'Підібрати', 1: 'Один', 1.5: 'Один і мансарда', 2: 'Два' }, SH = { auto: 'Підібрати', ...Object.fromEntries(Object.entries(PLAN.SHAPES).map(([k, v]) => [k, v.n[0].toUpperCase() + v.n.slice(1, -2) + 'а'])) }, KT = { open: 'Разом з вітальнею', separate: 'Окрема' }, ST = { N: 'Півночі', E: 'Сходу', S: 'Півдня', W: 'Заходу' };
   const L = { area: 'Корисна площа, м²', beds: 'Спальні', baths: 'Санвузли', floors: 'Поверхи', shape: 'Форма', kitchen: 'Кухня', ensuite: 'Санвузол при спальні', wardrobe: 'Гардеробна', study: 'Кабінет', pantry: 'Комора', garage: 'Гараж', plot: 'Ділянка, м', city: 'Місто', street: 'Вулиця з боку', streetType: 'Тип вулиці', soil: 'Ґрунт', budget: 'Бюджет, грн', areas: 'Площі кімнат' };
-  const SL = () => ({ wall: 'Технологія стін', roof: 'Покрівля', heating: 'Опалення', ...TECH.LABEL, roofShape: 'Форма даху', tier: 'Рівень оздоблення', stage: 'До якої стадії рахувати' }), RN = { living: 'Вітальня', kitchen: 'Кухня', master: 'Спальня батьків', bed1: 'Спальня 1', bed2: 'Спальня 2', bath: 'Санвузол', study: 'Кабінет', garage: 'Гараж' };
+  const SL = () => ({ wall: 'Технологія стін', roof: 'Покрівля', heating: 'Опалення', ...TECH.LABEL, roofShape: 'Форма даху', tier: 'Рівень оздоблення', stage: 'До якої стадії рахувати' }), RN = { living: 'Вітальня', kitchen: 'Кухня', master: 'Спальня батьків', bed1: 'Спальня 1', bed2: 'Спальня 2', bed3: 'Спальня 3', bed4: 'Спальня 4', bed5: 'Спальня 5', bed6: 'Спальня 6', bath: 'Санвузол', study: 'Кабінет', garage: 'Гараж' };
   const caps = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, up1(typeof v === 'string' ? v : v.name)]));
   const SEL = () => ({ floors: FL, shape: SH, kitchen: KT, street: ST, streetType: { 'житлова': 'Житлова', 'магістральна': 'Магістральна' }, soil: Object.fromEntries(Object.keys(DATA.soils).map(k => [k, up1(k)])), city: cities });
   // одне поле картки; data-q: «b.поле», «s.поле» або «goal»
@@ -5376,7 +5428,7 @@ const $ = s => document.querySelector(s), esc = DRAW.esc, num = ENG.num, fm = EN
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('zdemo:' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('zdemo:' + k, JSON.stringify(v)); return true; } catch { return false; } } };
 const inClaude = typeof window.claude?.use === 'function', cap = {}, frame = () => new Promise(r => { const t = setTimeout(r, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); }, 0)); });
 const core = CORE.create(), U = { tab: 'brief', floor: 0, sel: null, fur: true, cam: { az: 35, el: 16, zoom: 1 }, view: 'out', sun: { s: 'summer', h: 15 }, open: new Set(), calc: 'beam', calcIn: {}, busy: 0, ctl: null, step: '' };
-const VER = '2026-12-22T09:09'; LOG.load(store.get('log', [])); LOG.hooks.save = L => store.set('log', L); core.setBase(store.get('base', {})); core.setTaste(store.get('taste', []));
+const VER = '2026-12-25T15:01'; LOG.load(store.get('log', [])); LOG.hooks.save = L => store.set('log', L); core.setBase(store.get('base', {})); core.setTaste(store.get('taste', []));
 addEventListener('error', e => { if (e.message) LOG.add('збій', e.message, `${U.tab}; ${(e.error?.stack || '').split('\n').slice(0, 4).join(' ')}`); });
 addEventListener('unhandledrejection', e => LOG.add('збій', e.reason?.message || e.reason, `${U.tab}; ${(e.reason?.stack || '').split('\n').slice(0, 4).join(' ')}`));
 // звичайні підказки людині й справжні збої програми пишемо окремо
@@ -5394,7 +5446,9 @@ async function plans(t, fn) {
 async function busy(t, fn) { if (U.busy) return; U.busy = 1; const e = $('#busy'); e.textContent = t; e.hidden = false; await frame(); await frame(); try { return await fn(); } catch (x) { logErr(x, U.tab); toast(x.message); } finally { U.busy = 0; e.hidden = true; } }
 /* Розмітка відповідей ШІ: жирний, курсив, код, заголовки і списки. Спершу екранування, тому HTML з тексту не проходить. */
 function md(t) { const inl = s => esc(s).replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*([^*\n]+?)\*\*|__([^_\n]+?)__/g, (_, a, b) => `<b>${a || b}</b>`).replace(/(^|[\s(«])\*(?!\s)([^*\n]+?)\*(?=$|[\s.,;:!?)»])/g, '$1<i>$2</i>'); let o = '', L = null; const close = () => { if (L) { o += `</${L}>`; L = null; } };
-  for (const r of String(t ?? '').split('\n')) { const m = r.match(/^\s*(?:([-*•–])|(\d+)[.)])\s+(.*)$/), h = r.match(/^\s*#{1,6}\s+(.*)$/); if (m && !/^\s*\*\*/.test(r)) { const k = m[1] ? 'ul' : 'ol'; if (L !== k) { close(); o += k === 'ol' ? `<ol start="${+m[2]}">` : '<ul>'; L = k; } o += `<li>${inl(m[3])}</li>`; continue; } close(); if (h) o += `<p class="mh"><b>${inl(h[1])}</b></p>`; else if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(r)) o += '<hr>'; else if (r.trim()) o += `<p>${inl(r)}</p>`; }
+  const cells = r => r.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(x => x.trim().replace(/\\\|/g, '|')), rule = r => r !== undefined && r.includes('-') && /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(r), R = String(t ?? '').split('\n');
+  for (let i = 0; i < R.length; i++) { const r = R[i]; if (r.includes('|') && rule(R[i + 1]) && cells(r).length === cells(R[i + 1]).length) { close(); const H = cells(r), al = cells(R[i + 1]).map(x => /^-+:$/.test(x) ? ' class="n"' : ''); o += `<div class="tw"><table><thead><tr>${H.map((x, j) => `<th${al[j]}>${inl(x)}</th>`).join('')}</tr></thead><tbody>`; for (i += 2; i < R.length && R[i].includes('|') && R[i].trim(); i++) { const C = cells(R[i]); o += `<tr>${H.map((_, j) => `<td${al[j]}>${inl(C[j] ?? '')}</td>`).join('')}</tr>`; } i--; o += '</tbody></table></div>'; continue; }
+    const m = r.match(/^\s*(?:([-*•–])|(\d+)[.)])\s+(.*)$/), h = r.match(/^\s*#{1,6}\s+(.*)$/); if (m && !/^\s*\*\*/.test(r)) { const k = m[1] ? 'ul' : 'ol'; if (L !== k) { close(); o += k === 'ol' ? `<ol start="${+m[2]}">` : '<ul>'; L = k; } o += `<li>${inl(m[3])}</li>`; continue; } close(); if (h) o += `<p class="mh"><b>${inl(h[1])}</b></p>`; else if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(r)) o += '<hr>'; else if (r.trim()) o += `<p>${inl(r)}</p>`; }
   close(); return o; }
 function dialog(title, html) { const d = $('#dlg'); d.innerHTML = `<div class="stack"><div class="row"><h2 id="dlgt">${esc(title)}</h2><span class="grow"></span><button class="ghost" data-act="dlg-close">Закрити</button></div>${html}</div>`; if (!d.open) d.showModal(); }
 const closeDlg = () => $('#dlg').open && $('#dlg').close();
